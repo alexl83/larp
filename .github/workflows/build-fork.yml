@@ -2,6 +2,11 @@ name: Build fork for Windows
 
 on:
   workflow_dispatch:
+    inputs:
+      source_ref:
+        description: Branch or commit to build
+        required: true
+        default: main
 
 permissions:
   contents: read
@@ -11,6 +16,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Build Windows executable
@@ -18,7 +25,7 @@ jobs:
       - name: Upload executable
         uses: actions/upload-artifact@v4
         with:
-          name: larp-windows-${{ github.sha }}
+          name: larp-windows-${{ github.run_id }}
           path: target/release/larp.exe
           if-no-files-found: error
           retention-days: 7
