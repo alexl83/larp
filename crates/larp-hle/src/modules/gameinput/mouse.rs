@@ -2436,7 +2436,6 @@ fn clear_raw_input_hwnd(hwnd: usize) -> bool {
 #[cfg(windows)]
 fn clip_cursor_to_client_center(hwnd: windows_sys::Win32::Foundation::HWND) {
     use windows_sys::Win32::Foundation::{POINT, RECT};
-    use windows_sys::Win32::Graphics::Gdi::ScreenToClient;
     use windows_sys::Win32::Graphics::Gdi::ClientToScreen;
     use windows_sys::Win32::UI::WindowsAndMessaging::{ClipCursor, GetClientRect, SetCursorPos};
     unsafe {
@@ -2602,6 +2601,7 @@ fn should_hide_play_cursor(
 #[cfg(windows)]
 pub fn refresh_play_cursor(hwnd: windows_sys::Win32::Foundation::HWND) {
     use windows_sys::Win32::Foundation::{POINT, RECT};
+    use windows_sys::Win32::Graphics::Gdi::ScreenToClient;
     use windows_sys::Win32::UI::WindowsAndMessaging as wm;
 
     if hwnd.is_null() || unsafe { wm::GetForegroundWindow() != hwnd } {
