@@ -22,10 +22,18 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Build Windows executable
         run: cargo build --release -p larp
-      - name: Upload executable
+      - name: Verify update payload
+        shell: pwsh
+        run: |
+          if (!(Test-Path target/release/larp.exe)) { throw 'larp.exe is missing' }
+          if (!(Test-Path target/shader-replace)) { throw 'shader-replace is missing' }
+          if (!(Get-ChildItem target/shader-replace -Recurse -File | Select-Object -First 1)) { throw 'shader-replace is empty' }
+      - name: Upload update payload
         uses: actions/upload-artifact@v4
         with:
           name: larp-windows-${{ github.run_id }}
-          path: target/release/larp.exe
+          path: |
+            target/release/larp.exe
+            target/shader-replace/
           if-no-files-found: error
           retention-days: 7
