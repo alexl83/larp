@@ -1,0 +1,24 @@
+name: Build fork for Windows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build Windows executable
+        run: cargo build --release -p larp
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: larp-windows-${{ github.sha }}
+          path: target/release/larp.exe
+          if-no-files-found: error
+          retention-days: 7
