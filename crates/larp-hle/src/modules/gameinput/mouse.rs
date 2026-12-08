@@ -2436,6 +2436,7 @@ fn clear_raw_input_hwnd(hwnd: usize) -> bool {
 #[cfg(windows)]
 fn clip_cursor_to_client_center(hwnd: windows_sys::Win32::Foundation::HWND) {
     use windows_sys::Win32::Foundation::{POINT, RECT};
+    use windows_sys::Win32::Graphics::Gdi::ScreenToClient;
     use windows_sys::Win32::Graphics::Gdi::ClientToScreen;
     use windows_sys::Win32::UI::WindowsAndMessaging::{ClipCursor, GetClientRect, SetCursorPos};
     unsafe {
@@ -2609,7 +2610,7 @@ pub fn refresh_play_cursor(hwnd: windows_sys::Win32::Foundation::HWND) {
     let mut point = POINT { x: 0, y: 0 };
     let mut client = RECT { left: 0, top: 0, right: 0, bottom: 0 };
     if unsafe { wm::GetCursorPos(&mut point) } == 0
-        || unsafe { wm::ScreenToClient(hwnd, &mut point) } == 0
+        || unsafe { ScreenToClient(hwnd, &mut point) } == 0
         || unsafe { wm::GetClientRect(hwnd, &mut client) } == 0
         || point.x < client.left
         || point.x >= client.right
