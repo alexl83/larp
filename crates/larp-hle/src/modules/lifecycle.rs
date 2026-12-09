@@ -345,7 +345,9 @@ extern "system" fn window_proc(
         return 0;
     }
     if super::gameinput::mouse::handle_window_message(hwnd, message, wparam, lparam) {
-        return 0;
+        // WM_SETCURSOR requires TRUE after setting the cursor; zero lets the
+        // parent/default procedure restore the Windows class cursor.
+        return if message == wm::WM_SETCURSOR { 1 } else { 0 };
     }
     let title = {
         let mut procs = TITLE_PROCS.lock().unwrap_or_else(|e| e.into_inner());
