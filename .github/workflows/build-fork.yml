@@ -20,6 +20,8 @@ jobs:
           ref: ${{ inputs.source_ref }}
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
+      - name: Test cursor behavior
+        run: cargo test -p larp-hle --lib cursor
       - name: Build Windows executable
         run: cargo build --release -p larp
       - name: Verify update payload
